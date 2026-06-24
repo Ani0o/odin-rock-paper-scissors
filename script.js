@@ -13,3 +13,9 @@ function getComputerChoice() {
         return "scissors";
     }
 }
+
+function getHumanChoice() {
+    let choice = prompt("Enter your choice: \n 1. Rock \n 2. Paper \n 3. Scissors", "");
+
+    return choice;
+}
