@@ -28,7 +28,7 @@ function playGame() {
         humanChoice = humanChoice.toLowerCase();
 
         if (humanChoice === computerChoice) {
-            console.log("Its a tie");
+            console.log("It's a tie");
         } else if (humanChoice === "rock" && computerChoice === "paper") {
             console.log("You lose! Paper beats Rock");
             computerScore++;
@@ -49,4 +49,26 @@ function playGame() {
             humanScore++;
         }
     }
+
+    for (let i = 0; i < 5; i++) {
+        const humanChoice = getHumanChoice();
+        const computerChoice = getComputerChoice();
+        playRound(humanChoice, computerChoice);
+    }
+
+    if (humanScore > computerScore) {
+        console.log("Your Score: ", humanScore);
+        console.log("Computer Score: ", computerScore);
+        console.log("You win the Game!");
+    } else if (humanScore < computerScore) {
+        console.log("Your Score: ", humanScore);
+        console.log("Computer Score: ", computerScore);
+        console.log("You lose the Game!");
+    } else {
+        console.log("Your Score: ", humanScore);
+        console.log("Computer Score: ", computerScore);
+        console.log("It's a tie");
+    }
 }
+
+playGame();
