@@ -33,10 +33,10 @@ function playGame() {
             console.log("You lose! Paper beats Rock");
             computerScore++;
         } else if (humanChoice === "rock" && computerChoice === "scissors") {
-            console.log("You win! Rock beats Scissors")
+            console.log("You win! Rock beats Scissors");
             humanScore++;
         } else if (humanChoice === "paper" && computerChoice === "rock") {
-            console.log("You win! Paper beats Rock")
+            console.log("You win! Paper beats Rock");
             humanScore++;
         } else if (humanChoice === "paper" && computerChoice === "scissors") {
             console.log("You lose! Scissors beats Paper");
@@ -45,16 +45,31 @@ function playGame() {
             console.log("You lose! Rock beats Scissors");
             computerScore++;
         } else if (humanChoice === "scissors" && computerChoice === "paper") {
-            console.log("You win! Scissors beats Paper")
+            console.log("You win! Scissors beats Paper");
             humanScore++;
         }
     }
 
-    for (let i = 0; i < 5; i++) {
-        const humanChoice = getHumanChoice();
-        const computerChoice = getComputerChoice();
-        playRound(humanChoice, computerChoice);
-    }
+
+    const rock = document.querySelector("#rock");
+    const paper = document.querySelector("#paper");
+    const scissors = document.querySelector("#scissors");
+
+    rock.addEventListener("click", (event) => {
+        let computerChoice = getComputerChoice();
+        playRound("rock", computerChoice);
+    })
+
+    paper.addEventListener("click", (event) => {
+        let computerChoice = getComputerChoice();
+        playRound("paper", computerChoice);
+    })
+
+    scissors.addEventListener("click", (event) => {
+        let computerChoice = getComputerChoice();
+        playRound("scissors", computerChoice);
+    })
+
 
     if (humanScore > computerScore) {
         console.log("Your Score: ", humanScore);
