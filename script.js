@@ -23,19 +23,23 @@ function getHumanChoice() {
 function playGame() {
     let humanScore = 0;
     let computerScore = 0;
+    let isGameOver = false;
 
     const result = document.querySelector("#result");
     const roundResult = document.createElement("div");
     const score = document.createElement("div");
+    const gameResult = document.createElement("div");
 
     result.appendChild(roundResult);
     result.appendChild(score);
+    result.appendChild(gameResult);
 
     score.innerText = `Your Score: ${humanScore}
     Computer Score: ${computerScore}`;
 
+
     function playRound(humanChoice, computerChoice) {
-        humanChoice = humanChoice.toLowerCase();
+        if (isGameOver === true) return;
 
         if (humanChoice === computerChoice) {
             roundResult.textContent = "It's a tie";
@@ -61,6 +65,14 @@ function playGame() {
 
         score.innerText = `Your Score: ${humanScore}
         Computer Score: ${computerScore}`;
+
+        if (humanScore === 5) {
+            gameResult.textContent = "You win the Game!";
+            isGameOver = true;
+        } else if (computerScore === 5) {
+            gameResult.textContent = "You lose the Game!";
+            isGameOver = true;
+        }
     }
 
 
